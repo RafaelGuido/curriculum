@@ -1,122 +1,116 @@
 /*==================== TRANSLATIONS ====================*/
 // The Portuguese texts are the page's own HTML (read on load), so only English lives here.
-// Each key matches a data-i18n / data-i18n-alt / data-i18n-content / data-i18n-href attribute in index.html
+// Each key matches a data-i18n / data-i18n-{alt,content,href,aria-label} attribute in index.html
 const translations = {
     en: {
-        'meta.title': 'Rafael | Developer',
-        'meta.description': 'Rafael Toccolini - Full-Stack Developer with over 6 years of experience in Java, Python, JavaScript and TypeScript. Brasília/DF, Brazil.',
-        'meta.shortDescription': 'Full-Stack Developer with over 6 years of experience in Java, Python, JavaScript and TypeScript.',
+        'meta.description': 'Software developer in Brasília, Brazil, with 6+ years building public-sector systems: Java/Spring Boot, Vue, Angular and applied AI. Available for freelance projects.',
 
-        'nav.home': 'Home',
-        'nav.about': 'About',
-        'nav.skills': 'Skills',
-        'nav.journey': 'Journey',
-        'nav.services': 'Services',
-        'nav.portfolio': 'Portfolio',
-        'nav.testimonial': 'Testimonials',
-        'nav.contact': 'Contact',
+        'nav.label': 'Sections',
+        'nav.home': 'Rafael Toccolini, home',
+        'tree.label': 'Site map',
+        'menu.work': 'work/',
+        'menu.workHint': 'capes · since 2021',
+        'menu.projects': 'projects/',
+        'menu.projectsHint': 'ai · web · apps',
+        'menu.freelanceHint': 'open',
+        'menu.background': 'education/',
+        'menu.recs': 'recommendations/',
+        'menu.stackHint': 'java · vue · ai',
+        'menu.contact': 'contact/',
+        'panel.back': '← back',
+        'theme.label': 'Theme',
+        'theme.light': 'light',
+        'theme.dark': 'dark',
 
-        'role': 'Full-Stack Developer',
-        'home.description': "I'm from Brasília and have been building public-sector systems for over 6 years. Today I'm part of the Core Systems team at CAPES, focusing on Java/Spring Boot and Vue.js.",
-        'home.cta': 'Get in touch',
+        'intro.role': 'Software developer, Brasília, Brazil',
+        'intro.photoAlt': 'Photo of Rafael Toccolini',
+        'intro.p1': "I've been working on public-sector systems since 2020. Today I'm on the Core Systems team at CAPES, Brazil's federal agency for graduate education, which builds and maintains systems with Java/Spring Boot, Vue and Angular.",
+        'intro.p2': "I hold a bachelor's in Computer Science and a postgraduate degree in AI for Developers. In my spare time, I take on freelance projects.",
 
-        'about.title': 'About me',
-        'about.subtitle': 'My introduction',
-        'about.imgAlt': 'Photo of Rafael Toccolini',
-        'about.description': 'Computer Scientist specialized in Artificial Intelligence, passionate about video games, sports and Gabi!',
-        'about.companies': 'Companies <br> worked at',
-        'about.years': 'Years of <br> experience',
-        'about.systems': 'Systems <br> maintained',
-        'about.cv': 'Download CV',
-        'about.cvFile': 'assets/pdf/Rafael_Toccolini_CV_Ingles.pdf',
+        'cv.label': 'resume.pdf',
+        'cv.file': 'assets/pdf/Rafael_Toccolini_CV_Ingles.pdf',
 
-        'skills.title': 'Skills',
-        'skills.subtitle': 'Technologies and more',
-        'skills.frontend.title': 'Frontend Developer',
-        'skills.frontend.subtitle': 'More than 6 years',
-        'skills.backend.title': 'Backend Developer',
-        'skills.backend.subtitle': 'More than 6 years',
-        'skills.tools.title': 'Tools',
-        'skills.tools.subtitle': 'Used daily',
-        'skills.knowledge.title': 'Knowledge',
-        'skills.knowledge.subtitle': 'For personal and professional use',
-        'skills.ai': 'Generative AI and Machine Learning',
-        'skills.communication': 'Communication',
-        'skills.speaking': 'Writing/Public Speaking',
-        'skills.english': 'English',
-        'skills.spanish': 'Spanish',
+        'work.title': 'Work',
+        'work.job1.date': '2021 – present',
+        'work.job1.role': 'Mid-Level Software Developer',
+        'work.job1.org': 'CAPES, Core Systems team',
+        'work.job1.b1': 'Maintain and evolve 20 systems built with <code>Java</code> (<code>Spring Boot</code>, <code>Hibernate</code>), <code>Angular</code>, <code>Vue</code> and <code>Oracle</code>.',
+        'work.job1.b2': 'Migrated the systems from <code>SVN</code> to <code>Git</code> and built CI/CD pipelines on <code>GitLab</code> and <code>Jenkins</code>, deploying to <code>OpenShift</code> and <code>Rancher</code>. Deployment time and incidents went down.',
+        'work.job1.b3': 'Modernized legacy systems, moving from <code>JSF</code> to <code>Angular</code>/<code>Vue</code>, and upgraded <code>Java</code> versions.',
+        'work.job1.b4': 'Authentication and access control with <code>Keycloak</code>.',
+        'work.job1.b5': '<code>Python</code> services for ANIA, an AI Community of Practice solution that classifies Brazilian electronic invoices with machine learning.',
+        'work.job1.b6': 'Technical reference on the team, helping train colleagues.',
+        'work.job2.role': 'Junior Software Developer',
+        'work.job2.org': 'Stefanini Brazil, for CFM and ANATEL',
+        'work.job2.b1': "At CFM (Federal Council of Medicine): SICOM, the councils' integrated system, Electronic Prescription and Security Center, with <code>JHipster</code>, <code>Java</code>, <code>Angular</code>, <code>Keycloak</code> and <code>PostgreSQL</code>.",
+        'work.job2.b2': 'At ANATEL (telecom regulator): ARCO, a revenue and billing system, with <code>Java</code>, <code>Angular</code>, <code>Git</code> and <code>Jenkins</code>, in agile teams.',
+        'work.job3.role': 'Administrative Assistant',
+        'work.job3.text': 'IT support and administrative work.',
 
-        'journey.title': 'Journey',
-        'journey.subtitle': 'My academic and professional journey',
-        'journey.education': 'Education',
-        'journey.work': 'Work',
-        'journey.postgrad': 'AI for Devs (Postgraduate)',
-        'journey.degree': "Computer Science (Bachelor's)",
-        'journey.english': 'English',
-        'journey.job1': 'Mid-Level Software Developer',
-        'journey.job2': 'Junior Software Developer',
-        'journey.job2Company': 'Stefanini Brazil<br>CFM · ANATEL',
-        'journey.job3': 'Administrative Assistant',
-        'journey.current': '2021 - Present',
-        'journey.onsite': 'Brasília/DF - Brazil (On-site)',
-        'journey.hybrid': 'Brasília/DF - Brazil (Hybrid)',
-        'journey.remote': 'Brasília/DF - Brazil (Remote)',
+        'projects.title': 'Projects',
+        'projects.ania': 'Classifies Brazilian electronic invoices (NF-e) with machine learning, built within the AI Community of Practice at CAPES. I wrote <code>Python</code> services for it.',
+        'projects.internal': 'internal project, no public code',
+        'projects.code': 'code',
+        'projects.openApp': 'open the app',
+        'projects.tc.org': 'FIAP postgrad Tech Challenge, team project',
+        'projects.stride.title': 'AI threat modeling',
+        'projects.stride.org': 'FIAP postgrad hackathon, team project',
+        'projects.stride.desc': 'Upload an architecture diagram and GPT-4o identifies the components and data flows, applies the STRIDE methodology and produces a report of threats and countermeasures in Markdown and PDF.',
+        'projects.pilha.org': 'personal project',
+        'projects.pilha.desc': 'An app for reviewing study notes as a queue: every day it shows the next sheets, which then go back to the end of the pile. Runs on Windows and iPad, works offline, no account or server.',
+        'projects.ga.title': 'Genetic algorithm for captchas',
+        'projects.ga.desc': 'Evolves the image-processing parameters (threshold, blur, dilation and erosion) that make a captcha readable, with the evolution shown in real time.',
+        'projects.older.title': 'Earlier projects',
+        'projects.older.siscovid': '<a href="https://gitlab.com/rafael.toccolini/siscovid" target="_blank" rel="noopener noreferrer">Siscovid</a>: an AI system that evaluates symptoms and suggests possible diagnoses.',
+        'projects.older.m2a': '<a href="https://github.com/RafaelGuido/M2A_front" target="_blank" rel="noopener noreferrer">M2A Consultoria</a>: a management-questionnaire platform for business owners.',
+        'projects.older.godofredo': '<a href="https://github.com/RafaelGuido/godofredos-dungeon" target="_blank" rel="noopener noreferrer">Godofredo\'s Dungeon</a>: a game where only the area around the torch is lit.',
 
-        'services.title': 'Services',
-        'services.subtitle': 'What I can do for you',
-        'services.web': 'WEB <br> Developer',
-        'services.mobile': 'Mobile <br> Developer',
-        'services.more': 'See more',
-        'services.web1': 'I build websites and systems for your business.',
-        'services.web2': 'I know and use modern JS frameworks, always with clean code.',
-        'services.mobile1': 'I build apps for Android and iOS.',
-        'services.mobile2': 'I make sure it looks great on every phone model.',
+        'freelance.p1': 'Outside my day job, I take on freelance projects, from a simple website to a full system. A few examples of what I can do:',
+        'freelance.s1': '<strong>Websites and landing pages</strong> that are fast, good-looking and easy to maintain.',
+        'freelance.s2': '<strong>Custom web systems</strong>: admin dashboards, records, scheduling, customer portals.',
+        'freelance.s3': '<strong>APIs and integrations</strong> between systems, spreadsheets and the services you already use.',
+        'freelance.s4': '<strong>Automations</strong> that take repetitive tasks off your team\'s hands.',
+        'freelance.s5': '<strong>AI solutions</strong>: chatbots, reading and classifying documents, assistants inside your system.',
+        'freelance.s6': '<strong>Maintenance and modernization</strong> of older systems, including hosting and deployment.',
+        'freelance.recent': 'Sites I built recently: <a href="https://gabrielanutri.com/" target="_blank" rel="noopener noreferrer">gabrielanutri.com</a>, for a nutrition practice, and <a href="https://www.ceesp.org.br" target="_blank" rel="noopener noreferrer">ceesp.org.br</a>, for a research and studies center.',
+        'freelance.p2': 'Your project isn\'t on the list? Write anyway to <a href="mailto:rafael@toccolini.com.br?subject=Freelance%20project">rafael@toccolini.com.br</a> with what you need and your timeline.',
 
-        'portfolio.title': 'Portfolio',
-        'portfolio.subtitle': 'Completed projects',
-        'portfolio.view': 'View',
-        'portfolio.m2a.alt': 'M2A Consultoria project',
-        'portfolio.m2a.description': 'An online solution where participants select the business owners who will take part in the project, who then share how they manage their business by filling out a questionnaire.',
-        'portfolio.siscovid.alt': 'Siscovid project',
-        'portfolio.siscovid.description': 'AI system that evaluates the user\'s symptoms and gives medical recommendations, as well as "diagnosing" some diseases.',
-        'portfolio.godofredo.alt': "Godofredo's Dungeon project",
-        'portfolio.godofredo.description': 'The game takes place on a 4x4 grid, with the area around the player lit by the torch they carry. There is no ending and no levels, so there is no win condition: the player is forever trapped in the dungeon, which keeps getting harder as enemies grow stronger over time.',
+        'background.title': 'Education',
+        'background.edu1': 'Postgraduate degree in AI for Developers',
+        'background.edu2': "Bachelor's in Computer Science",
+        'background.langLabel': 'languages',
+        'background.langs': 'Native Portuguese, fluent English (Cultura Inglesa graduate) and good reading and writing in Spanish.',
+        'stack.data': 'data',
+        'stack.ai': 'ai',
+        'stack.aiItems': '<code>Machine Learning</code> <code>Generative AI</code> <code>Python</code>',
+        'stack.process': 'process',
 
-        'project.unavailable': 'Currently not taking new projects, news coming soon!',
-        'project.title': 'Have a project in mind?',
-        'project.description': 'Send me an e-mail now and get <b>10% OFF</b> to bring your new project to life.',
-        'project.cta': 'Send e-mail',
-        'project.imgAlt': 'Project illustration',
-
-        'testimonial.title': 'Testimonials',
-        'testimonial.subtitle': 'Professionals and what they have to say',
-        'testimonial.text1': 'Rafael is an exemplary professional I had the honor of working with, with a great command of today\'s web development tools and always solving problems effectively.',
-        'testimonial.text2': 'More than a lifelong friend, an excellent professional. Always helpful, kind and humble, with a patience and knowledge that stand out both personally and professionally. Tech-savvy, quick to learn and build with modern frameworks, and always ready for new challenges along the way.',
-        'testimonial.text3': 'Rafael is a professional with full-stack development skills, familiar with several popular libraries as well as back-end frameworks. Broad front-end knowledge, with skills in HTML5, CSS3, Angular (+) and JavaScript, and hands-on back-end experience with Java using Spring Boot and REST APIs. Solid knowledge of version control and the Agile Scrum methodology. A team player and a very dedicated, reliable and responsible professional.',
+        'recs.title': 'Recommendations',
+        'recs.role1': 'Full-Stack Developer',
+        'recs.role2': 'Front-end Developer',
+        'recs.role3': 'Software Developer',
+        'recs.text1': "Rafael is an exemplary professional I had the honor of working with. He has a great command of today's web development tools and always solves problems effectively.",
+        'recs.text2': 'More than a lifelong friend, an excellent professional. Always helpful, kind and humble, with a patience and knowledge that stand out both personally and professionally. Tech-savvy, quick to learn and build with modern frameworks, and always ready for new challenges along the way.',
+        'recs.text3': 'Rafael is a professional with full-stack development skills, familiar with several popular libraries as well as back-end frameworks. Broad front-end knowledge, with skills in HTML5, CSS3, Angular and JavaScript, and hands-on back-end experience with Java using Spring Boot and REST APIs. Solid knowledge of version control and the Agile Scrum methodology. A team player and a very dedicated, reliable and responsible professional.',
 
         'contact.title': 'Contact',
-        'contact.subtitle': 'Send me a message',
-        'contact.phone': 'Phone',
-        'contact.whatsappLink': 'https://api.whatsapp.com/send/?phone=5561982750493&text=Hi%2C+I+found+your+contact+on+your+website&type=phone_number&app_absent=0',
-        'contact.mailLink': 'mailto:rafatocco7@gmail.com?subject=Contact%20-%20Your%20name&body=Hi%2C%20I%20found%20your%20contact%20on%20your%20website',
+        'contact.p1': 'The fastest way to reach me is by e-mail:',
+        'contact.copy': 'copy',
+        'contact.p2': 'I\'m also on <a href="https://api.whatsapp.com/send/?phone=5561982750493&amp;text=Hi%2C+I+found+your+contact+on+your+website&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-leaf="whatsapp" data-leaf-href="https://api.whatsapp.com/send/?phone=5561982750493">WhatsApp</a> and <a href="https://www.linkedin.com/in/rafaeltoccolini/" target="_blank" rel="noopener noreferrer" data-leaf="linkedin" data-leaf-href="https://www.linkedin.com/in/rafaeltoccolini/">LinkedIn</a>.',
 
-        'footer.updated': 'Last updated: November 12, 2026',
-        'footer.rights': '&#169; All rights reserved.',
+        'footer.updated': 'updated Nov 17, 2026',
     },
 }
 
 /*==================== LANGUAGE SWITCH ====================*/
-const langButton = document.getElementById('lang-button')
-const langOptions = langButton.querySelectorAll('[data-lang]')
-const i18nAttrs = ['alt', 'content', 'href']
+const langButtons = document.querySelectorAll('[data-lang-set]')
+const i18nAttrs = ['alt', 'content', 'href', 'aria-label']
 const i18nSelector = ['[data-i18n]', ...i18nAttrs.map(attr => `[data-i18n-${attr}]`)].join(', ')
-
-// Queried on every switch (not cached) so it also reaches the slides Swiper duplicates for its loop
-const getI18nElements = () => document.querySelectorAll(i18nSelector)
+const i18nElements = document.querySelectorAll(i18nSelector)
 
 // Save the original (Portuguese) texts so we can switch back to them
 translations.pt = {}
-getI18nElements().forEach(el => {
+i18nElements.forEach(el => {
     if (el.dataset.i18n) translations.pt[el.dataset.i18n] = el.innerHTML.trim()
     i18nAttrs.forEach(attr => {
         const key = el.getAttribute(`data-i18n-${attr}`)
@@ -127,7 +121,7 @@ getI18nElements().forEach(el => {
 function setLanguage(lang) {
     const texts = translations[lang]
 
-    getI18nElements().forEach(el => {
+    i18nElements.forEach(el => {
         const key = el.dataset.i18n
         if (key && key in texts) el.innerHTML = texts[key]
 
@@ -138,17 +132,16 @@ function setLanguage(lang) {
     })
 
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
-    langOptions.forEach(option => option.classList.toggle('active-lang', option.dataset.lang === lang))
-    localStorage.setItem('selected-lang', lang)
+    langButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.langSet === lang)))
+    try { localStorage.setItem('selected-lang', lang) } catch (e) {}
 }
 
 // Priority: ?lang= in the URL, then the visitor's previous choice, then the browser language
 const urlLang = new URLSearchParams(window.location.search).get('lang')
-const selectedLang = localStorage.getItem('selected-lang')
+let savedLang = null
+try { savedLang = localStorage.getItem('selected-lang') } catch (e) {}
 const browserLang = navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en'
 
-setLanguage([urlLang, selectedLang].find(lang => lang in translations) || browserLang)
+setLanguage([urlLang, savedLang].find(lang => lang === 'pt' || lang === 'en') || browserLang)
 
-langButton.addEventListener('click', () => {
-    setLanguage(document.documentElement.lang === 'pt-BR' ? 'en' : 'pt')
-})
+langButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.langSet)))
