@@ -30,7 +30,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
 
     <link rel="stylesheet" href="assets/css/styles.css">
 
@@ -64,289 +64,326 @@
 </head>
 
 <body>
-    <a class="skip" href="#main" data-i18n="nav.skip">Pular para o conteúdo</a>
+    <a class="skip" href="#sumario" data-i18n="nav.skip">Pular para o conteúdo</a>
 
-    <div class="wrap">
+    <!--==================== RUNNING HEAD (appears after the cover, like a book page header) ====================-->
+    <div class="running" id="running" aria-hidden="true">
+        <a class="running__name" href="#sumario">Rafael Toccolini</a>
+        <span class="running__chapter" id="running-chapter"></span>
+    </div>
 
-        <!--==================== LEFT: who I am (sticky on wide screens) ====================-->
-        <header class="intro">
-            <div class="intro__top">
-                <a class="masthead__mark" href="#sobre" aria-label="Rafael Toccolini, início" data-i18n-aria-label="nav.home"><span class="typed">~/rafael-toccolini</span></a>
-
-                <div class="intro__id">
-                    <div class="intro__photo">
-                        <img src="assets/img/perfil.png" width="640" height="566" alt="Foto de Rafael Toccolini" data-i18n-alt="intro.photoAlt">
-                    </div>
-                    <div>
-                        <h1 class="intro__name">Rafael Toccolini</h1>
-                        <p class="intro__role" data-i18n="intro.role">Desenvolvedor de software, Brasília</p>
-                    </div>
+    <!--==================== COVER ====================-->
+    <header class="cover" id="capa">
+        <div class="cover__bar">
+            <a class="masthead__mark" href="#capa" aria-label="Rafael Toccolini, início" data-i18n-aria-label="nav.home"><span class="typed">~/rafael-toccolini</span></a>
+            <div class="tools">
+                <button class="kbd-hint" type="button" id="palette-open" aria-haspopup="dialog">
+                    <kbd data-kbd-mod>Ctrl</kbd><kbd>K</kbd>
+                </button>
+                <div class="switch" role="group" aria-label="Idioma / Language">
+                    <button type="button" data-lang-set="pt" lang="pt-BR">pt</button>
+                    <span class="switch__sep" aria-hidden="true">/</span>
+                    <button type="button" data-lang-set="en" lang="en">en</button>
                 </div>
-
-                <p class="intro__impact" data-i18n="hero.impact">Há 6 anos construo e modernizo sistemas do setor público, do back-end em Java ao front-end em Vue e Angular.</p>
-
-                <a class="badge" href="#freelance">
-                    <span class="badge__dot" aria-hidden="true"></span>
-                    <span data-i18n="hero.available">Disponível para projetos freelance</span>
-                </a>
-
-                <nav class="toc" aria-label="Seções" data-i18n-aria-label="nav.label">
-                    <ol>
-                        <li><a href="#sobre"><span class="toc__line" aria-hidden="true"></span><span data-i18n="nav.about">Sobre</span></a></li>
-                        <li><a href="#experiencia"><span class="toc__line" aria-hidden="true"></span><span data-i18n="nav.work">Experiência</span></a></li>
-                        <li><a href="#projetos"><span class="toc__line" aria-hidden="true"></span><span data-i18n="nav.projects">Projetos</span></a></li>
-                        <li><a href="#freelance"><span class="toc__line" aria-hidden="true"></span><span>Freelance</span></a></li>
-                        <li><a href="#formacao"><span class="toc__line" aria-hidden="true"></span><span data-i18n="nav.background">Formação</span></a></li>
-                        <li><a href="#stack"><span class="toc__line" aria-hidden="true"></span><span>Stack</span></a></li>
-                        <li><a href="#recomendacoes"><span class="toc__line" aria-hidden="true"></span><span data-i18n="nav.recs">Recomendações</span></a></li>
-                        <li><a href="#contato"><span class="toc__line" aria-hidden="true"></span><span data-i18n="nav.contact">Contato</span></a></li>
-                    </ol>
-                </nav>
+                <div class="switch" role="group" aria-label="Tema" data-i18n-aria-label="theme.label">
+                    <button type="button" data-theme-set="light" data-i18n="theme.light">claro</button>
+                    <span class="switch__sep" aria-hidden="true">/</span>
+                    <button type="button" data-theme-set="dark" data-i18n="theme.dark">escuro</button>
+                </div>
             </div>
+        </div>
 
-            <div class="intro__bottom">
+        <div class="cover__main">
+            <p class="cover__edition" data-i18n="cover.edition">Edição de 2026 · Brasília</p>
+
+            <!-- Dithered drawing of the Congresso Nacional; its light follows the pointer (assets/js/book.js) -->
+            <figure class="cover__art">
+                <canvas id="cover-art" width="360" height="190" role="img" aria-label="Ilustração do Congresso Nacional, em Brasília, em pontilhado" data-i18n-aria-label="cover.artAlt"></canvas>
+            </figure>
+
+            <h1 class="cover__title">Rafael<br>Toccolini</h1>
+            <p class="cover__subtitle" data-i18n="intro.role">Desenvolvedor de software, Brasília</p>
+            <p class="cover__impact" data-i18n="hero.impact">Há 6 anos construo e modernizo sistemas do setor público, do back-end em Java ao front-end em Vue e Angular.</p>
+
+            <a class="cover__available" href="#freelance">
+                <span class="cover__dot" aria-hidden="true"></span>
+                <span data-i18n="hero.available">Disponível para projetos freelance</span>
+            </a>
+        </div>
+
+        <a class="cover__next" href="#sumario"><span data-i18n="cover.next">sumário</span> <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <main id="main">
+
+        <!--==================== TABLE OF CONTENTS ====================-->
+        <nav class="contents" id="sumario" aria-labelledby="h-sumario">
+            <h2 class="contents__title" id="h-sumario" data-i18n="toc.title">Sumário</h2>
+            <ol class="toc">
+                <li><a href="#sobre"><span data-i18n="nav.about">Sobre</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__num" aria-hidden="true"></span></a></li>
+                <li><a href="#experiencia"><span data-i18n="nav.work">Experiência</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__num" aria-hidden="true"></span></a></li>
+                <li><a href="#projetos"><span data-i18n="nav.projects">Projetos</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__num" aria-hidden="true"></span></a></li>
+                <li><a href="#freelance"><span>Freelance</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__num" aria-hidden="true"></span></a></li>
+                <li><a href="#formacao"><span data-i18n="nav.background">Formação</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__num" aria-hidden="true"></span></a></li>
+                <li><a href="#stack"><span>Stack</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__num" aria-hidden="true"></span></a></li>
+                <li><a href="#recomendacoes"><span data-i18n="nav.recs">Recomendações</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__num" aria-hidden="true"></span></a></li>
+                <li><a href="#contato"><span data-i18n="nav.contact">Contato</span><span class="toc__dots" aria-hidden="true"></span><span class="toc__num" aria-hidden="true"></span></a></li>
+            </ol>
+        </nav>
+
+        <!--========== I · ABOUT ==========-->
+        <section class="chapter" id="sobre" aria-labelledby="h-sobre">
+            <header class="chapter__head">
+                <p class="chapter__num" aria-hidden="true"></p>
+                <h2 class="section__title" id="h-sobre" data-i18n="nav.about">Sobre</h2>
+            </header>
+            <div class="prose prose--opening">
+                <p data-i18n="intro.p1">Trabalho com sistemas do setor público desde 2020. Hoje estou na equipe de Sistemas Estruturantes da CAPES, que cria e mantém sistemas em Java/Spring Boot, Vue e Angular.</p>
+                <p data-i18n="intro.p2">Sou bacharel em Ciência da Computação e pós-graduado em IA para Devs. Nas horas livres, aceito projetos freelance.</p>
+            </div>
+        </section>
+
+        <!--========== II · EXPERIENCE ==========-->
+        <section class="chapter" id="experiencia" aria-labelledby="h-experiencia">
+            <header class="chapter__head">
+                <p class="chapter__num" aria-hidden="true"></p>
+                <h2 class="section__title" id="h-experiencia" data-i18n="nav.work">Experiência</h2>
+            </header>
+
+            <article class="entry">
+                <p class="entry__margin" data-i18n="work.job1.date">2021 – atual</p>
+                <div class="entry__body">
+                    <h3 class="entry__title" data-i18n="work.job1.role">Desenvolvedor de Software Pleno</h3>
+                    <p class="entry__org" data-i18n="work.job1.org">CAPES, equipe de Sistemas Estruturantes</p>
+                    <p data-i18n="work.job1.desc">Manutenção e evolução de 20 sistemas em Java (Spring Boot, Hibernate), Angular, Vue e Oracle, com autenticação via Keycloak. Referência técnica do time, apoiando o treinamento de colegas.</p>
+                    <ul class="outcomes">
+                        <li data-i18n="work.job1.o1">Migrei os sistemas do SVN para o Git e criei pipelines de CI/CD no GitLab e no Jenkins, com deploy em OpenShift e Rancher: deploys mais rápidos e menos incidentes.</li>
+                        <li data-i18n="work.job1.o2">Modernizei sistemas legados de JSF para Angular/Vue e atualizei versões do Java.</li>
+                        <li data-i18n="work.job1.o3">Na Comunidade de Prática em IA, escrevi serviços em Python para o ANIA, que classifica notas fiscais eletrônicas com machine learning.</li>
+                    </ul>
+                    <ul class="chips" aria-label="Tecnologias" data-i18n-aria-label="a11y.tech">
+                        <li>Java</li><li>Spring Boot</li><li>Hibernate</li><li>Angular</li><li>Vue</li><li>Oracle</li><li>Keycloak</li><li>GitLab CI/CD</li><li>Jenkins</li><li>OpenShift</li><li>Python</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="entry">
+                <p class="entry__margin">2020 – 2021</p>
+                <div class="entry__body">
+                    <h3 class="entry__title" data-i18n="work.job2.role">Desenvolvedor de Software Júnior</h3>
+                    <p class="entry__org" data-i18n="work.job2.org">Stefanini Brasil, nos clientes CFM e ANATEL</p>
+                    <ul class="outcomes">
+                        <li data-i18n="work.job2.b1">No CFM: SICOM (Sistema Integrado dos Conselhos de Medicina), Prescrição Eletrônica e Central de Segurança, com JHipster, Java, Angular, Keycloak e PostgreSQL.</li>
+                        <li data-i18n="work.job2.b2">Na ANATEL: ARCO, sistema de arrecadação e cobrança, com Java, Angular, Git e Jenkins, em times ágeis.</li>
+                    </ul>
+                    <ul class="chips" aria-label="Tecnologias" data-i18n-aria-label="a11y.tech">
+                        <li>Java</li><li>JHipster</li><li>Angular</li><li>Keycloak</li><li>PostgreSQL</li><li>Jenkins</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="entry">
+                <p class="entry__margin">2016 – 2019</p>
+                <div class="entry__body">
+                    <h3 class="entry__title" data-i18n="work.job3.role">Auxiliar Administrativo</h3>
+                    <p class="entry__org">Speed Way Assessoria Empresarial e Governamental</p>
+                    <p data-i18n="work.job3.text">Suporte de informática e rotinas administrativas.</p>
+                </div>
+            </article>
+
+            <p class="aside"><a href="assets/pdf/Rafael_Toccolini_CV.pdf" data-i18n-href="cv.file" download><span data-i18n="work.cv">Ver o currículo completo</span> ↗</a></p>
+        </section>
+
+        <!--========== III · PROJECTS ==========-->
+        <section class="chapter" id="projetos" aria-labelledby="h-projetos">
+            <header class="chapter__head">
+                <p class="chapter__num" aria-hidden="true"></p>
+                <h2 class="section__title" id="h-projetos" data-i18n="nav.projects">Projetos</h2>
+            </header>
+
+            <article class="entry">
+                <p class="entry__margin">CAPES</p>
+                <div class="entry__body">
+                    <h3 class="entry__title">ANIA</h3>
+                    <p data-i18n="projects.ania">Classificação de notas fiscais eletrônicas (NF-e) com machine learning, feita na Comunidade de Prática em IA da CAPES. Escrevi serviços em Python da solução.</p>
+                    <p class="entry__note" data-i18n="projects.internal">projeto interno, sem código público</p>
+                    <ul class="chips"><li>Python</li><li>Machine Learning</li></ul>
+                </div>
+            </article>
+
+            <article class="entry">
+                <p class="entry__margin">2026</p>
+                <div class="entry__body">
+                    <h3 class="entry__title" data-i18n="projects.stride.title">Modelagem de ameaças com IA</h3>
+                    <p class="entry__org" data-i18n="projects.stride.org">Hackathon da pós FIAP, em grupo</p>
+                    <p data-i18n="projects.stride.desc">Você envia um diagrama de arquitetura e o GPT-4o identifica componentes e fluxos de dados, aplica a metodologia STRIDE e gera um relatório de ameaças e contramedidas em Markdown e PDF.</p>
+                    <p class="entry__links"><a href="https://hackatonfase5.streamlit.app" target="_blank" rel="noopener noreferrer">demo ↗</a> <a href="https://github.com/RafaelGuido/HACKATON_FASE5" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.code">código</span> ↗</a></p>
+                    <ul class="chips"><li>Python</li><li>GPT-4o</li><li>Streamlit</li><li>SQLite</li></ul>
+                </div>
+            </article>
+
+            <article class="entry">
+                <p class="entry__margin">2026</p>
+                <div class="entry__body">
+                    <h3 class="entry__title">Pilha de Resumos</h3>
+                    <p class="entry__org" data-i18n="projects.pilha.org">projeto pessoal</p>
+                    <p data-i18n="projects.pilha.desc">App para revisar resumos de estudo em fila: todo dia mostra as próximas folhas, que depois voltam para o fim da pilha. Roda no Windows e no iPad, funciona offline e não tem conta nem servidor.</p>
+                    <p class="entry__links"><a href="https://rafaelguido.github.io/Pilha-de-Resumos/" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.openApp">abrir o app</span> ↗</a> <a href="https://github.com/RafaelGuido/Pilha-de-Resumos" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.code">código</span> ↗</a></p>
+                    <ul class="chips"><li>JavaScript</li><li>Electron</li><li>PWA</li><li>IndexedDB</li></ul>
+                </div>
+            </article>
+
+            <article class="entry">
+                <p class="entry__margin">2025</p>
+                <div class="entry__body">
+                    <h3 class="entry__title" data-i18n="projects.ga.title">Algoritmo genético para captchas</h3>
+                    <p class="entry__org" data-i18n="projects.tc.org">Tech Challenge da pós FIAP, em grupo</p>
+                    <p data-i18n="projects.ga.desc">Evolui sozinho os parâmetros de tratamento de imagem (limiar, desfoque, dilatação e erosão) que deixam um captcha legível, com a evolução acompanhada em tempo real.</p>
+                    <p class="entry__links"><a href="https://algoritmo-genetico-captcha.streamlit.app/" target="_blank" rel="noopener noreferrer">demo ↗</a> <a href="https://github.com/RafaelGuido/TC_FASE2" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.code">código</span> ↗</a></p>
+                    <ul class="chips"><li>Python</li><li>OpenCV</li><li>Streamlit</li></ul>
+                </div>
+            </article>
+
+            <article class="entry">
+                <p class="entry__margin">2020 – 2021</p>
+                <div class="entry__body">
+                    <h3 class="entry__title" data-i18n="projects.older.title">Projetos anteriores</h3>
+                    <ul class="outcomes">
+                        <li data-i18n="projects.older.siscovid"><a href="https://gitlab.com/rafael.toccolini/siscovid" target="_blank" rel="noopener noreferrer">Siscovid</a>: sistema com IA que avalia sintomas e sugere possíveis diagnósticos.</li>
+                        <li data-i18n="projects.older.m2a"><a href="https://github.com/RafaelGuido/M2A_front" target="_blank" rel="noopener noreferrer">M2A Consultoria</a>: plataforma de questionários de gestão para empresários.</li>
+                        <li data-i18n="projects.older.godofredo"><a href="https://github.com/RafaelGuido/godofredos-dungeon" target="_blank" rel="noopener noreferrer">Godofredo's Dungeon</a>: jogo em que só a área em volta da tocha fica iluminada.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <!--========== IV · FREELANCE ==========-->
+        <section class="chapter" id="freelance" aria-labelledby="h-freelance">
+            <header class="chapter__head">
+                <p class="chapter__num" aria-hidden="true"></p>
+                <h2 class="section__title" id="h-freelance">Freelance</h2>
+            </header>
+            <div class="prose prose--opening">
+                <p data-i18n="freelance.p1">Fora do expediente, aceito projetos freelance, de um site simples a um sistema completo. Alguns exemplos do que posso fazer:</p>
+                <ul class="list">
+                    <li data-i18n="freelance.s1"><strong>Sites e landing pages</strong> rápidos, bonitos e fáceis de manter.</li>
+                    <li data-i18n="freelance.s2"><strong>Sistemas web sob medida</strong>: painéis administrativos, cadastros, agendamentos, áreas de cliente.</li>
+                    <li data-i18n="freelance.s3"><strong>APIs e integrações</strong> entre sistemas, planilhas e serviços que você já usa.</li>
+                    <li data-i18n="freelance.s4"><strong>Automações</strong> para tirar tarefas repetitivas das mãos da sua equipe.</li>
+                    <li data-i18n="freelance.s5"><strong>Soluções com IA</strong>: chatbots, leitura e classificação de documentos, assistentes dentro do seu sistema.</li>
+                    <li data-i18n="freelance.s6"><strong>Manutenção e modernização</strong> de sistemas antigos, incluindo hospedagem e deploy.</li>
+                </ul>
+                <p data-i18n="freelance.recent">Sites que fiz recentemente: <a href="https://gabrielanutri.com/" target="_blank" rel="noopener noreferrer">gabrielanutri.com</a>, de uma consultoria de nutrição, e <a href="https://www.ceesp.org.br" target="_blank" rel="noopener noreferrer">ceesp.org.br</a>, de um centro de estudos e pesquisas.</p>
+                <p data-i18n="freelance.p2">Seu projeto não está na lista? Escreva mesmo assim para <a href="mailto:rafael@toccolini.com.br?subject=Projeto%20freelance">rafael@toccolini.com.br</a>, contando o que você precisa e qual é o prazo.</p>
+            </div>
+        </section>
+
+        <!--========== V · EDUCATION ==========-->
+        <section class="chapter" id="formacao" aria-labelledby="h-formacao">
+            <header class="chapter__head">
+                <p class="chapter__num" aria-hidden="true"></p>
+                <h2 class="section__title" id="h-formacao" data-i18n="nav.background">Formação</h2>
+            </header>
+            <article class="entry">
+                <p class="entry__margin">2025 – 2026</p>
+                <div class="entry__body">
+                    <h3 class="entry__title" data-i18n="background.edu1">Pós-Graduação em IA para Devs</h3>
+                    <p class="entry__org">FIAP/Alura</p>
+                </div>
+            </article>
+            <article class="entry">
+                <p class="entry__margin">2018 – 2021</p>
+                <div class="entry__body">
+                    <h3 class="entry__title" data-i18n="background.edu2">Bacharelado em Ciência da Computação</h3>
+                    <p class="entry__org">Centro Universitário de Brasília (UniCEUB)</p>
+                </div>
+            </article>
+            <article class="entry">
+                <p class="entry__margin" data-i18n="background.langLabel">idiomas</p>
+                <div class="entry__body">
+                    <p data-i18n="background.langs">Português nativo, inglês fluente (formado pela Cultura Inglesa) e espanhol com boa leitura e escrita.</p>
+                </div>
+            </article>
+        </section>
+
+        <!--========== VI · STACK ==========-->
+        <section class="chapter" id="stack" aria-labelledby="h-stack">
+            <header class="chapter__head">
+                <p class="chapter__num" aria-hidden="true"></p>
+                <h2 class="section__title" id="h-stack">Stack</h2>
+            </header>
+            <dl class="stack">
+                <div><dt>back-end</dt><dd><ul class="chips"><li>Java</li><li>Spring Boot</li><li>Hibernate</li><li>Python</li></ul></dd></div>
+                <div><dt>front-end</dt><dd><ul class="chips"><li>Vue</li><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul></dd></div>
+                <div><dt data-i18n="stack.data">dados</dt><dd><ul class="chips"><li>Oracle</li><li>PostgreSQL</li><li>NoSQL</li></ul></dd></div>
+                <div><dt>devops</dt><dd><ul class="chips"><li>Git</li><li>SVN</li><li>GitLab CI/CD</li><li>Jenkins</li><li>OpenShift</li><li>Rancher</li></ul></dd></div>
+                <div><dt>auth</dt><dd><ul class="chips"><li>Keycloak</li><li>SSO</li></ul></dd></div>
+                <div><dt data-i18n="stack.ai">ia</dt><dd><ul class="chips" data-i18n="stack.aiItems"><li>Machine Learning</li><li>IA generativa</li><li>Python</li></ul></dd></div>
+                <div><dt data-i18n="stack.process">processo</dt><dd><ul class="chips"><li>Scrum</li><li>Jira</li><li>Redmine</li></ul></dd></div>
+            </dl>
+        </section>
+
+        <!--========== VII · RECOMMENDATIONS ==========-->
+        <section class="chapter" id="recomendacoes" aria-labelledby="h-recomendacoes">
+            <header class="chapter__head">
+                <p class="chapter__num" aria-hidden="true"></p>
+                <h2 class="section__title" id="h-recomendacoes" data-i18n="nav.recs">Recomendações</h2>
+            </header>
+
+            <figure class="quote">
+                <blockquote data-i18n="recs.text1">Rafael é um profissional exemplar com quem tive a honra de trabalhar, tem ótimo domínio das ferramentas atuais de desenvolvimento web e sempre resolve os problemas de forma eficaz.</blockquote>
+                <figcaption><a href="https://www.linkedin.com/in/lucas-calebe-73263290/" target="_blank" rel="noopener noreferrer">Lucas Calebe</a>, <span data-i18n="recs.role1">Desenvolvedor Full-Stack</span></figcaption>
+            </figure>
+
+            <figure class="quote">
+                <blockquote data-i18n="recs.text2">Além de um amigo que ganhei pra vida, um excelente profissional. Sempre solícito, gentil e humilde, tendo uma paciência e um conhecimento que agregam no seu perfil pessoal e profissional. Entendedor de tecnologia, possui facilidade para desenvolver e aprender frameworks atuais e sempre pronto para novos desafios na sua jornada.</blockquote>
+                <figcaption><a href="https://www.linkedin.com/in/franklinarauj/" target="_blank" rel="noopener noreferrer">Franklin Araujo</a>, <span data-i18n="recs.role2">Desenvolvedor Front-end</span></figcaption>
+            </figure>
+
+            <figure class="quote">
+                <blockquote data-i18n="recs.text3">Rafael é um profissional com skills para desenvolvimento full-stack. Conhece algumas bibliotecas populares e também tem conhecimento em frameworks de desenvolvimento back-end. Amplo conhecimento no front-end, tendo habilidades com HTML5, CSS3, Angular e JavaScript, e no back-end tem vivência e práticas com Java utilizando Spring Boot e APIs REST. Sólido conhecimento em controle de versão e metodologia Ágil Scrum. Trabalha com o time e é um profissional muito dedicado, assíduo e responsável.</blockquote>
+                <figcaption><a href="https://www.linkedin.com/in/frederico-ozanam-98386196/" target="_blank" rel="noopener noreferrer">Frederico Ozanam</a>, <span data-i18n="recs.role3">Desenvolvedor de Software</span></figcaption>
+            </figure>
+        </section>
+
+        <!--========== VIII · CONTACT ==========-->
+        <section class="chapter" id="contato" aria-labelledby="h-contato">
+            <header class="chapter__head">
+                <p class="chapter__num" aria-hidden="true"></p>
+                <h2 class="section__title" id="h-contato" data-i18n="nav.contact">Contato</h2>
+            </header>
+            <div class="prose prose--opening">
+                <p class="lead">
+                    <span data-i18n="contact.p1">O jeito mais rápido de falar comigo é por e-mail:</span>
+                    <span class="nowrap"><a href="mailto:rafael@toccolini.com.br">rafael@toccolini.com.br</a>
+                    <button class="copy" id="copy-email" type="button" data-email="rafael@toccolini.com.br" data-i18n="contact.copy">copiar</button></span>
+                </p>
+                <p data-i18n="contact.p2">Também estou no <a href="https://api.whatsapp.com/send/?phone=5561982750493&amp;text=Ol%C3%A1%2C+peguei+seu+contato+atrav%C3%A9s+do+seu+site&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">WhatsApp</a> e no <a href="https://www.linkedin.com/in/rafaeltoccolini/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
                 <p class="links">
-                    <a href="mailto:rafael@toccolini.com.br">e-mail</a>
-                    <a href="https://www.linkedin.com/in/rafaeltoccolini/" target="_blank" rel="noopener noreferrer">linkedin</a>
-                    <a href="https://github.com/RafaelGuido" target="_blank" rel="noopener noreferrer">github</a>
-                    <a href="https://www.instagram.com/rafaguido/" target="_blank" rel="noopener noreferrer">instagram</a>
-                    <a href="http://lattes.cnpq.br/9135730193185014" target="_blank" rel="noopener noreferrer">lattes</a>
+                    <a href="https://github.com/RafaelGuido" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://www.instagram.com/rafaguido/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a href="http://lattes.cnpq.br/9135730193185014" target="_blank" rel="noopener noreferrer">Lattes</a>
                     <a href="assets/pdf/Rafael_Toccolini_CV.pdf" data-i18n-href="cv.file" data-i18n="cv.label" download>curriculo.pdf</a>
                 </p>
-
-                <div class="tools">
-                    <button class="kbd-hint" type="button" id="palette-open" aria-haspopup="dialog">
-                        <kbd data-kbd-mod>Ctrl</kbd><kbd>K</kbd> <span data-i18n="palette.hint">navegar</span>
-                    </button>
-                    <div class="switch" role="group" aria-label="Idioma / Language">
-                        <button type="button" data-lang-set="pt" lang="pt-BR">pt</button>
-                        <span class="switch__sep" aria-hidden="true">/</span>
-                        <button type="button" data-lang-set="en" lang="en">en</button>
-                    </div>
-                    <div class="switch" role="group" aria-label="Tema" data-i18n-aria-label="theme.label">
-                        <button type="button" data-theme-set="light" data-i18n="theme.light">claro</button>
-                        <span class="switch__sep" aria-hidden="true">/</span>
-                        <button type="button" data-theme-set="dark" data-i18n="theme.dark">escuro</button>
-                    </div>
-                </div>
             </div>
-        </header>
+        </section>
 
-        <!--==================== RIGHT: content ====================-->
-        <main class="content" id="main">
-
-            <!--========== ABOUT ==========-->
-            <section class="section" id="sobre" aria-labelledby="h-sobre">
-                <h2 class="section__title" id="h-sobre" data-i18n="nav.about">Sobre</h2>
-                <div class="prose">
-                    <p data-i18n="intro.p1">Trabalho com sistemas do setor público desde 2020. Hoje estou na equipe de Sistemas Estruturantes da CAPES, que cria e mantém sistemas em Java/Spring Boot, Vue e Angular.</p>
-                    <p data-i18n="intro.p2">Sou bacharel em Ciência da Computação e pós-graduado em IA para Devs. Nas horas livres, aceito projetos freelance.</p>
-                </div>
-            </section>
-
-            <!--========== EXPERIENCE ==========-->
-            <section class="section" id="experiencia" aria-labelledby="h-experiencia">
-                <h2 class="section__title" id="h-experiencia" data-i18n="nav.work">Experiência</h2>
-
-                <ol class="cards">
-                    <li class="card">
-                        <p class="card__meta" data-i18n="work.job1.date">2021 – atual</p>
-                        <div class="card__body">
-                            <h3 class="card__title"><span data-i18n="work.job1.role">Desenvolvedor de Software Pleno</span> <span class="card__at">· <span data-i18n="work.job1.org">CAPES, equipe de Sistemas Estruturantes</span></span></h3>
-                            <p class="card__desc" data-i18n="work.job1.desc">Manutenção e evolução de 20 sistemas em Java (Spring Boot, Hibernate), Angular, Vue e Oracle, com autenticação via Keycloak. Referência técnica do time, apoiando o treinamento de colegas.</p>
-                            <ul class="outcomes">
-                                <li data-i18n="work.job1.o1">Migrei os sistemas do SVN para o Git e criei pipelines de CI/CD no GitLab e no Jenkins, com deploy em OpenShift e Rancher: deploys mais rápidos e menos incidentes.</li>
-                                <li data-i18n="work.job1.o2">Modernizei sistemas legados de JSF para Angular/Vue e atualizei versões do Java.</li>
-                                <li data-i18n="work.job1.o3">Na Comunidade de Prática em IA, escrevi serviços em Python para o ANIA, que classifica notas fiscais eletrônicas com machine learning.</li>
-                            </ul>
-                            <ul class="chips" aria-label="Tecnologias" data-i18n-aria-label="a11y.tech">
-                                <li>Java</li><li>Spring Boot</li><li>Hibernate</li><li>Angular</li><li>Vue</li><li>Oracle</li><li>Keycloak</li><li>GitLab CI/CD</li><li>Jenkins</li><li>OpenShift</li><li>Python</li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <li class="card">
-                        <p class="card__meta">2020 – 2021</p>
-                        <div class="card__body">
-                            <h3 class="card__title"><span data-i18n="work.job2.role">Desenvolvedor de Software Júnior</span> <span class="card__at">· <span data-i18n="work.job2.org">Stefanini Brasil, nos clientes CFM e ANATEL</span></span></h3>
-                            <ul class="outcomes">
-                                <li data-i18n="work.job2.b1">No CFM: SICOM (Sistema Integrado dos Conselhos de Medicina), Prescrição Eletrônica e Central de Segurança, com JHipster, Java, Angular, Keycloak e PostgreSQL.</li>
-                                <li data-i18n="work.job2.b2">Na ANATEL: ARCO, sistema de arrecadação e cobrança, com Java, Angular, Git e Jenkins, em times ágeis.</li>
-                            </ul>
-                            <ul class="chips" aria-label="Tecnologias" data-i18n-aria-label="a11y.tech">
-                                <li>Java</li><li>JHipster</li><li>Angular</li><li>Keycloak</li><li>PostgreSQL</li><li>Jenkins</li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <li class="card">
-                        <p class="card__meta">2016 – 2019</p>
-                        <div class="card__body">
-                            <h3 class="card__title"><span data-i18n="work.job3.role">Auxiliar Administrativo</span> <span class="card__at">· Speed Way Assessoria Empresarial e Governamental</span></h3>
-                            <p class="card__desc" data-i18n="work.job3.text">Suporte de informática e rotinas administrativas.</p>
-                        </div>
-                    </li>
-                </ol>
-
-                <a class="more" href="assets/pdf/Rafael_Toccolini_CV.pdf" data-i18n-href="cv.file" download><span data-i18n="work.cv">Ver o currículo completo</span> <span aria-hidden="true">↗</span></a>
-            </section>
-
-            <!--========== PROJECTS ==========-->
-            <section class="section" id="projetos" aria-labelledby="h-projetos">
-                <h2 class="section__title" id="h-projetos" data-i18n="nav.projects">Projetos</h2>
-
-                <ol class="cards">
-                    <li class="card">
-                        <p class="card__meta">CAPES</p>
-                        <div class="card__body">
-                            <h3 class="card__title">ANIA</h3>
-                            <p class="card__desc" data-i18n="projects.ania">Classificação de notas fiscais eletrônicas (NF-e) com machine learning, feita na Comunidade de Prática em IA da CAPES. Escrevi serviços em Python da solução.</p>
-                            <p class="card__note" data-i18n="projects.internal">projeto interno, sem código público</p>
-                            <ul class="chips"><li>Python</li><li>Machine Learning</li></ul>
-                        </div>
-                    </li>
-
-                    <li class="card">
-                        <p class="card__meta">2026</p>
-                        <div class="card__body">
-                            <h3 class="card__title"><span data-i18n="projects.stride.title">Modelagem de ameaças com IA</span> <span class="card__at">· <span data-i18n="projects.stride.org">Hackathon da pós FIAP, em grupo</span></span></h3>
-                            <p class="card__desc" data-i18n="projects.stride.desc">Você envia um diagrama de arquitetura e o GPT-4o identifica componentes e fluxos de dados, aplica a metodologia STRIDE e gera um relatório de ameaças e contramedidas em Markdown e PDF.</p>
-                            <p class="card__links"><a href="https://hackatonfase5.streamlit.app" target="_blank" rel="noopener noreferrer">demo ↗</a> <a href="https://github.com/RafaelGuido/HACKATON_FASE5" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.code">código</span> ↗</a></p>
-                            <ul class="chips"><li>Python</li><li>GPT-4o</li><li>Streamlit</li><li>SQLite</li></ul>
-                        </div>
-                    </li>
-
-                    <li class="card">
-                        <p class="card__meta">2026</p>
-                        <div class="card__body">
-                            <h3 class="card__title">Pilha de Resumos <span class="card__at">· <span data-i18n="projects.pilha.org">projeto pessoal</span></span></h3>
-                            <p class="card__desc" data-i18n="projects.pilha.desc">App para revisar resumos de estudo em fila: todo dia mostra as próximas folhas, que depois voltam para o fim da pilha. Roda no Windows e no iPad, funciona offline e não tem conta nem servidor.</p>
-                            <p class="card__links"><a href="https://rafaelguido.github.io/Pilha-de-Resumos/" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.openApp">abrir o app</span> ↗</a> <a href="https://github.com/RafaelGuido/Pilha-de-Resumos" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.code">código</span> ↗</a></p>
-                            <ul class="chips"><li>JavaScript</li><li>Electron</li><li>PWA</li><li>IndexedDB</li></ul>
-                        </div>
-                    </li>
-
-                    <li class="card">
-                        <p class="card__meta">2025</p>
-                        <div class="card__body">
-                            <h3 class="card__title"><span data-i18n="projects.ga.title">Algoritmo genético para captchas</span> <span class="card__at">· <span data-i18n="projects.tc.org">Tech Challenge da pós FIAP, em grupo</span></span></h3>
-                            <p class="card__desc" data-i18n="projects.ga.desc">Evolui sozinho os parâmetros de tratamento de imagem (limiar, desfoque, dilatação e erosão) que deixam um captcha legível, com a evolução acompanhada em tempo real.</p>
-                            <p class="card__links"><a href="https://algoritmo-genetico-captcha.streamlit.app/" target="_blank" rel="noopener noreferrer">demo ↗</a> <a href="https://github.com/RafaelGuido/TC_FASE2" target="_blank" rel="noopener noreferrer"><span data-i18n="projects.code">código</span> ↗</a></p>
-                            <ul class="chips"><li>Python</li><li>OpenCV</li><li>Streamlit</li></ul>
-                        </div>
-                    </li>
-                </ol>
-
-                <h3 class="subhead" data-i18n="projects.older.title">Projetos anteriores</h3>
-                <ul class="older">
-                    <li data-i18n="projects.older.siscovid"><a href="https://gitlab.com/rafael.toccolini/siscovid" target="_blank" rel="noopener noreferrer">Siscovid</a>: sistema com IA que avalia sintomas e sugere possíveis diagnósticos.</li>
-                    <li data-i18n="projects.older.m2a"><a href="https://github.com/RafaelGuido/M2A_front" target="_blank" rel="noopener noreferrer">M2A Consultoria</a>: plataforma de questionários de gestão para empresários.</li>
-                    <li data-i18n="projects.older.godofredo"><a href="https://github.com/RafaelGuido/godofredos-dungeon" target="_blank" rel="noopener noreferrer">Godofredo's Dungeon</a>: jogo em que só a área em volta da tocha fica iluminada.</li>
-                </ul>
-            </section>
-
-            <!--========== FREELANCE ==========-->
-            <section class="section" id="freelance" aria-labelledby="h-freelance">
-                <h2 class="section__title" id="h-freelance">Freelance</h2>
-                <div class="prose">
-                    <p data-i18n="freelance.p1">Fora do expediente, aceito projetos freelance, de um site simples a um sistema completo. Alguns exemplos do que posso fazer:</p>
-                    <ul class="list">
-                        <li data-i18n="freelance.s1"><strong>Sites e landing pages</strong> rápidos, bonitos e fáceis de manter.</li>
-                        <li data-i18n="freelance.s2"><strong>Sistemas web sob medida</strong>: painéis administrativos, cadastros, agendamentos, áreas de cliente.</li>
-                        <li data-i18n="freelance.s3"><strong>APIs e integrações</strong> entre sistemas, planilhas e serviços que você já usa.</li>
-                        <li data-i18n="freelance.s4"><strong>Automações</strong> para tirar tarefas repetitivas das mãos da sua equipe.</li>
-                        <li data-i18n="freelance.s5"><strong>Soluções com IA</strong>: chatbots, leitura e classificação de documentos, assistentes dentro do seu sistema.</li>
-                        <li data-i18n="freelance.s6"><strong>Manutenção e modernização</strong> de sistemas antigos, incluindo hospedagem e deploy.</li>
-                    </ul>
-                    <p data-i18n="freelance.recent">Sites que fiz recentemente: <a href="https://gabrielanutri.com/" target="_blank" rel="noopener noreferrer">gabrielanutri.com</a>, de uma consultoria de nutrição, e <a href="https://www.ceesp.org.br" target="_blank" rel="noopener noreferrer">ceesp.org.br</a>, de um centro de estudos e pesquisas.</p>
-                    <p data-i18n="freelance.p2">Seu projeto não está na lista? Escreva mesmo assim para <a href="mailto:rafael@toccolini.com.br?subject=Projeto%20freelance">rafael@toccolini.com.br</a>, contando o que você precisa e qual é o prazo.</p>
-                </div>
-            </section>
-
-            <!--========== EDUCATION ==========-->
-            <section class="section" id="formacao" aria-labelledby="h-formacao">
-                <h2 class="section__title" id="h-formacao" data-i18n="nav.background">Formação</h2>
-                <ol class="cards cards--plain">
-                    <li class="card">
-                        <p class="card__meta">2025 – 2026</p>
-                        <div class="card__body">
-                            <h3 class="card__title"><span data-i18n="background.edu1">Pós-Graduação em IA para Devs</span> <span class="card__at">· FIAP/Alura</span></h3>
-                        </div>
-                    </li>
-                    <li class="card">
-                        <p class="card__meta">2018 – 2021</p>
-                        <div class="card__body">
-                            <h3 class="card__title"><span data-i18n="background.edu2">Bacharelado em Ciência da Computação</span> <span class="card__at">· UniCEUB</span></h3>
-                        </div>
-                    </li>
-                    <li class="card">
-                        <p class="card__meta" data-i18n="background.langLabel">idiomas</p>
-                        <div class="card__body">
-                            <p class="card__desc" data-i18n="background.langs">Português nativo, inglês fluente (formado pela Cultura Inglesa) e espanhol com boa leitura e escrita.</p>
-                        </div>
-                    </li>
-                </ol>
-            </section>
-
-            <!--========== STACK ==========-->
-            <section class="section" id="stack" aria-labelledby="h-stack">
-                <h2 class="section__title" id="h-stack">Stack</h2>
-                <dl class="stack">
-                    <div><dt>back-end</dt><dd><ul class="chips"><li>Java</li><li>Spring Boot</li><li>Hibernate</li><li>Python</li></ul></dd></div>
-                    <div><dt>front-end</dt><dd><ul class="chips"><li>Vue</li><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul></dd></div>
-                    <div><dt data-i18n="stack.data">dados</dt><dd><ul class="chips"><li>Oracle</li><li>PostgreSQL</li><li>NoSQL</li></ul></dd></div>
-                    <div><dt>devops</dt><dd><ul class="chips"><li>Git</li><li>SVN</li><li>GitLab CI/CD</li><li>Jenkins</li><li>OpenShift</li><li>Rancher</li></ul></dd></div>
-                    <div><dt>auth</dt><dd><ul class="chips"><li>Keycloak</li><li>SSO</li></ul></dd></div>
-                    <div><dt data-i18n="stack.ai">ia</dt><dd><ul class="chips" data-i18n="stack.aiItems"><li>Machine Learning</li><li>IA generativa</li><li>Python</li></ul></dd></div>
-                    <div><dt data-i18n="stack.process">processo</dt><dd><ul class="chips"><li>Scrum</li><li>Jira</li><li>Redmine</li></ul></dd></div>
-                </dl>
-            </section>
-
-            <!--========== RECOMMENDATIONS ==========-->
-            <section class="section" id="recomendacoes" aria-labelledby="h-recomendacoes">
-                <h2 class="section__title" id="h-recomendacoes" data-i18n="nav.recs">Recomendações</h2>
-
-                <figure class="quote">
-                    <blockquote data-i18n="recs.text1">Rafael é um profissional exemplar com quem tive a honra de trabalhar, tem ótimo domínio das ferramentas atuais de desenvolvimento web e sempre resolve os problemas de forma eficaz.</blockquote>
-                    <figcaption><a href="https://www.linkedin.com/in/lucas-calebe-73263290/" target="_blank" rel="noopener noreferrer">Lucas Calebe</a>, <span data-i18n="recs.role1">Desenvolvedor Full-Stack</span></figcaption>
-                </figure>
-
-                <figure class="quote">
-                    <blockquote data-i18n="recs.text2">Além de um amigo que ganhei pra vida, um excelente profissional. Sempre solícito, gentil e humilde, tendo uma paciência e um conhecimento que agregam no seu perfil pessoal e profissional. Entendedor de tecnologia, possui facilidade para desenvolver e aprender frameworks atuais e sempre pronto para novos desafios na sua jornada.</blockquote>
-                    <figcaption><a href="https://www.linkedin.com/in/franklinarauj/" target="_blank" rel="noopener noreferrer">Franklin Araujo</a>, <span data-i18n="recs.role2">Desenvolvedor Front-end</span></figcaption>
-                </figure>
-
-                <figure class="quote">
-                    <blockquote data-i18n="recs.text3">Rafael é um profissional com skills para desenvolvimento full-stack. Conhece algumas bibliotecas populares e também tem conhecimento em frameworks de desenvolvimento back-end. Amplo conhecimento no front-end, tendo habilidades com HTML5, CSS3, Angular e JavaScript, e no back-end tem vivência e práticas com Java utilizando Spring Boot e APIs REST. Sólido conhecimento em controle de versão e metodologia Ágil Scrum. Trabalha com o time e é um profissional muito dedicado, assíduo e responsável.</blockquote>
-                    <figcaption><a href="https://www.linkedin.com/in/frederico-ozanam-98386196/" target="_blank" rel="noopener noreferrer">Frederico Ozanam</a>, <span data-i18n="recs.role3">Desenvolvedor de Software</span></figcaption>
-                </figure>
-            </section>
-
-            <!--========== CONTACT ==========-->
-            <section class="section" id="contato" aria-labelledby="h-contato">
-                <h2 class="section__title" id="h-contato" data-i18n="nav.contact">Contato</h2>
-                <div class="prose">
-                    <p class="lead">
-                        <span data-i18n="contact.p1">O jeito mais rápido de falar comigo é por e-mail:</span>
-                        <span class="nowrap"><a href="mailto:rafael@toccolini.com.br">rafael@toccolini.com.br</a>
-                        <button class="copy" id="copy-email" type="button" data-email="rafael@toccolini.com.br" data-i18n="contact.copy">copiar</button></span>
-                    </p>
-                    <p data-i18n="contact.p2">Também estou no <a href="https://api.whatsapp.com/send/?phone=5561982750493&amp;text=Ol%C3%A1%2C+peguei+seu+contato+atrav%C3%A9s+do+seu+site&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">WhatsApp</a> e no <a href="https://www.linkedin.com/in/rafaeltoccolini/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
-                </div>
-
-                <footer class="foot">
-                    <p>© 2026 Rafael Toccolini · <span data-i18n="footer.updated">atualizado em 17/11/2026</span></p>
-                </footer>
-            </section>
-        </main>
-    </div>
+        <!--==================== COLOPHON ====================-->
+        <footer class="colophon">
+            <p class="colophon__mark" aria-hidden="true">❦</p>
+            <h2 class="colophon__title" data-i18n="colophon.title">Colofão</h2>
+            <p data-i18n="colophon.text">Composto em EB Garamond, escrito à mão em HTML, CSS e JavaScript, e publicado em Brasília.</p>
+            <p data-i18n="colophon.archive">Edição de 2026. A edição anterior continua <a href="https://github.com/RafaelGuido/curriculum/tree/c06b023" target="_blank" rel="noopener noreferrer">no arquivo</a>.</p>
+            <p class="colophon__small">© 2026 Rafael Toccolini · <span data-i18n="footer.updated">atualizado em 17/11/2026</span></p>
+        </footer>
+    </main>
 
     <!--==================== COMMAND PALETTE (Ctrl/⌘ + K) ====================-->
     <dialog class="palette" id="palette" aria-labelledby="palette-title">
         <form method="dialog" class="palette__box">
             <h2 class="sr-only" id="palette-title" data-i18n="palette.title">Navegar pelo site</h2>
             <div class="palette__search">
-                <span class="palette__prompt" aria-hidden="true">&gt;</span>
+                <span class="palette__prompt" aria-hidden="true">§</span>
                 <input class="palette__input" id="palette-input" type="text" autocomplete="off" spellcheck="false"
                     role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list"
                     placeholder="O que você procura?" data-i18n-placeholder="palette.placeholder">
@@ -359,6 +396,7 @@
 
     <script src="assets/js/i18n.js"></script>
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/book.js" defer></script>
 
     <!-- Visit counter without cookies: https://rafaeltoccolini.goatcounter.com -->
     <script data-goatcounter="https://rafaeltoccolini.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

@@ -7,7 +7,6 @@ const translations = {
 
         'nav.skip': 'Skip to content',
         'nav.home': 'Rafael Toccolini, home',
-        'nav.label': 'Sections',
         'nav.about': 'About',
         'nav.work': 'Experience',
         'nav.projects': 'Projects',
@@ -20,7 +19,6 @@ const translations = {
         'a11y.tech': 'Technologies',
 
         'intro.role': 'Software developer, Brasília, Brazil',
-        'intro.photoAlt': 'Photo of Rafael Toccolini',
         'hero.impact': "For 6 years I've been building and modernizing public-sector systems, from Java back ends to Vue and Angular front ends.",
         'hero.available': 'Available for freelance projects',
         'intro.p1': "I've been working on public-sector systems since 2020. Today I'm on the Core Systems team at CAPES, Brazil's federal agency for graduate education, which builds and maintains systems with Java/Spring Boot, Vue and Angular.",
@@ -91,7 +89,14 @@ const translations = {
         'contact.copy': 'copy',
         'contact.p2': 'I\'m also on <a href="https://api.whatsapp.com/send/?phone=5561982750493&amp;text=Hi%2C+I+found+your+contact+on+your+website&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">WhatsApp</a> and <a href="https://www.linkedin.com/in/rafaeltoccolini/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.',
 
-        'palette.hint': 'navigate',
+        'cover.edition': '2026 edition · Brasília',
+        'cover.artAlt': 'Dotted illustration of the National Congress in Brasília',
+        'cover.next': 'contents',
+        'toc.title': 'Contents',
+        'colophon.title': 'Colophon',
+        'colophon.text': 'Set in EB Garamond, handwritten in HTML, CSS and JavaScript, and published in Brasília.',
+        'colophon.archive': '2026 edition. The previous edition is still <a href="https://github.com/RafaelGuido/curriculum/tree/c06b023" target="_blank" rel="noopener noreferrer">in the archive</a>.',
+
         'palette.title': 'Navigate the site',
         'palette.placeholder': 'What are you looking for?',
         'palette.results': 'Results',
