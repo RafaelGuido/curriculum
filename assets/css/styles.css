@@ -452,7 +452,9 @@ main { counter-reset: chapter; }
     color: var(--soft);
     font-size: 1.05rem;
 }
-.chips li + li::before {
+/* The dot travels with the item before it, so a wrapped line never starts with "·" */
+.chips li { white-space: nowrap; }
+.chips li:not(:last-child)::after {
     content: '·';
     margin: 0 .45rem;
     color: var(--faint);
@@ -633,5 +635,5 @@ main { counter-reset: chapter; }
     html { scroll-behavior: auto; }
     .typed { width: auto; animation: none; }
     .masthead__mark::after { animation: none; }
-    .running, .palette[open] { transition: none; animation: none; }
+    .running, .palette[open], a { transition: none; animation: none; }
 }

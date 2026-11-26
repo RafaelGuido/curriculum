@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -8,11 +8,11 @@
     <meta name="robots" content="noindex">
 
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="/assets/img/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+    <link rel="icon" href="/assets/img/favicon.ico" sizes="16x16 32x32 48x48">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
 
     <!-- Absolute paths: GitHub Pages serves this page at any missing URL -->
     <link rel="stylesheet" href="/assets/css/styles.css">
@@ -29,54 +29,73 @@
     </script>
 
     <style>
-        .frame {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 0 clamp(1.25rem, 5vw, 4rem);
-        }
-        .masthead {
-            padding: 1.5rem 0 1.1rem;
-            border-bottom: 1px solid var(--rule);
-        }
-        .notfound {
-            min-height: calc(100vh - 9rem);
+        /* A page torn out of the book */
+        .lost {
+            min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
+            align-items: center;
             justify-content: center;
-            max-width: 40rem;
-            padding: 3rem 0;
+            padding: 3rem 1.25rem;
+            text-align: center;
         }
-        .notfound__code {
-            font-size: clamp(5rem, 18vw, 9rem);
+        .lost__folio {
+            color: var(--accent);
+            font-size: 1.1rem;
+            font-variant-caps: all-small-caps;
+            letter-spacing: .08em;
+        }
+        /* The torn edge: an irregular jagged line across the page (an SVG mask, coloured by the theme) */
+        .lost__tear {
+            --tear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='10'%3E%3Cpolyline points='0,6 5,2 9,8 14,3 18,7 24,1 29,6 33,3 38,9 43,2 48,6 53,4 58,8 64,6' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+            width: min(22rem, 80vw);
+            height: 10px;
+            margin: 1.6rem 0 2rem;
+            background: var(--soft);
+            opacity: .6;
+            -webkit-mask: var(--tear) repeat-x;
+            mask: var(--tear) repeat-x;
+        }
+        .lost__title {
+            max-width: 26rem;
+            color: var(--ink);
+            font-size: clamp(2rem, 6vw, 2.8rem);
             font-weight: 500;
-            line-height: 1;
-            letter-spacing: -.03em;
+            line-height: 1.15;
         }
-        .notfound__code span { color: var(--link); }
-        .notfound .lead { margin-top: 1.5rem; }
-        .notfound__en { margin-top: .4rem; color: var(--ink-soft); font-style: italic; }
-        .notfound__cmd {
-            margin-top: 2.5rem;
-            font-family: var(--mono);
-            font-size: .95rem;
-            color: var(--ink-faint);
+        .lost__en {
+            margin-top: .8rem;
+            color: var(--soft);
+            font-style: italic;
+            font-size: 1.25rem;
         }
+        .lost__links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: .4rem 1.8rem;
+            margin-top: 2.4rem;
+            font-size: 1.15rem;
+            font-variant-caps: all-small-caps;
+            letter-spacing: .06em;
+        }
+        .lost__mark { margin-top: 3rem; color: var(--accent); font-size: 1.4rem; }
     </style>
 </head>
 
 <body>
-    <div class="frame">
-        <header class="masthead">
-            <a class="masthead__mark" href="/"><span class="typed">~/rafael-toccolini</span></a>
-        </header>
-
-        <main class="notfound">
-            <p class="notfound__code">4<span>0</span>4</p>
-            <p class="lead">Esta página não existe ou mudou de lugar.</p>
-            <p class="notfound__en" lang="en">This page doesn't exist or has moved.</p>
-            <p class="notfound__cmd">$ cd <a href="/">~/rafael-toccolini</a></p>
-        </main>
-    </div>
+    <main class="lost">
+        <p class="lost__folio">Página 404 · page 404</p>
+        <div class="lost__tear" aria-hidden="true"></div>
+        <h1 class="lost__title">Esta página foi arrancada do livro.</h1>
+        <p class="lost__en" lang="en">This page was torn out of the book.</p>
+        <p class="lost__links">
+            <a href="/">← voltar à capa</a>
+            <a href="/#sumario">ir ao sumário</a>
+        </p>
+        <p class="lost__mark" aria-hidden="true">❦</p>
+    </main>
 </body>
 
 </html>
