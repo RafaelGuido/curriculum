@@ -3,8 +3,11 @@
 const root = document.documentElement
 const themeButtons = document.querySelectorAll('[data-theme-set]')
 
+const themeColor = document.querySelector('meta[name="theme-color"]')
+
 function setTheme(theme) {
     root.dataset.theme = theme
+    themeColor.content = theme === 'light' ? '#f3ede1' : '#1a1714'
     themeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeSet === theme)))
     try { localStorage.setItem('selected-theme', theme) } catch (e) {}
 }
@@ -12,7 +15,17 @@ function setTheme(theme) {
 themeButtons.forEach(button => button.addEventListener('click', () => setTheme(button.dataset.themeSet)))
 themeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeSet === root.dataset.theme)))
 
+/*==================== LANGUAGE ====================*/
+// Each language is its own page (/ and /en/); the pt/en switch is a pair of links.
+// The choice is remembered, and the script in <head> opens the right page on the next visit.
 const isEnglish = () => root.lang === 'en'
+
+document.querySelectorAll('[data-lang-set]').forEach(link => {
+    if (link.dataset.langSet === (isEnglish() ? 'en' : 'pt')) link.setAttribute('aria-current', 'page')
+    link.addEventListener('click', () => {
+        try { localStorage.setItem('selected-lang', link.dataset.langSet) } catch (e) {}
+    })
+})
 
 /*==================== SECTION NAV: mark the section on screen ====================*/
 const tocLinks = Array.from(document.querySelectorAll('.toc a'))
@@ -43,10 +56,18 @@ markCurrentSection()
 /*==================== COPY E-MAIL ====================*/
 const EMAIL = 'rafael@toccolini.com.br'
 const copyButton = document.getElementById('copy-email')
+const status = document.getElementById('status')
+
+// Screen readers hear the confirmation through the role="status" region
+function announce(message) {
+    status.textContent = ''
+    setTimeout(() => { status.textContent = message }, 50)
+}
 
 async function copyEmail() {
     try {
         await navigator.clipboard.writeText(EMAIL)
+        announce(isEnglish() ? 'E-mail copied' : 'E-mail copiado')
         return true
     } catch (e) {
         window.location.href = 'mailto:' + EMAIL

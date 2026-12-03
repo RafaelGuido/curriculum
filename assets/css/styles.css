@@ -61,6 +61,19 @@ img { display: block; max-width: 100%; height: auto; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 strong { color: var(--ink); font-weight: 600; }
 
+/* Even lines: balanced headings, no lone word at the end of a paragraph */
+h1, h2, h3, .cover__impact { text-wrap: balance; }
+p, li, blockquote, figcaption { text-wrap: pretty; }
+
+/* Taps: no 300 ms double-tap delay, and a tap flash in the book's red instead of the default grey */
+a, button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+/* Buttons give a little under the finger */
+button { transition: transform .1s ease-out; }
+button:active { transform: scale(.96); }
+
 a {
     color: var(--ink);
     text-decoration: underline;
@@ -144,7 +157,7 @@ kbd {
     color: var(--soft);
     font-size: 1rem;
     transform: translateY(-100%);
-    transition: transform .3s ease;
+    transition: transform .2s ease-out;
 }
 .running.is-visible { transform: none; }
 .running__name { color: var(--ink); text-decoration: none; }
@@ -202,12 +215,12 @@ kbd {
     color: var(--faint);
     font-size: 1.05rem;
 }
-.kbd-hint { display: inline-flex; gap: .2rem; color: var(--faint); }
+.kbd-hint { display: inline-flex; align-items: center; gap: .2rem; min-height: 24px; color: var(--faint); }
 .kbd-hint:hover kbd { color: var(--ink); }
 .switch { display: inline-flex; align-items: baseline; gap: .35rem; }
-.switch button { color: var(--faint); font-variant-caps: all-small-caps; letter-spacing: .06em; }
-.switch button:hover { color: var(--ink); }
-.switch button[aria-pressed="true"] { color: var(--accent); }
+.switch button, .switch a { color: var(--faint); font-variant-caps: all-small-caps; letter-spacing: .06em; text-decoration: none; }
+.switch button:hover, .switch a:hover { color: var(--ink); }
+.switch button[aria-pressed="true"], .switch a[aria-current="page"] { color: var(--accent); }
 
 .cover__main {
     flex: 1;
@@ -351,8 +364,8 @@ main { counter-reset: chapter; }
     color: var(--accent);
     font-size: 1.1rem;
 }
-.chapter__num::before { content: 'Capítulo ' counter(chapter, upper-roman); }
-:lang(en) .chapter__num::before { content: 'Chapter ' counter(chapter, upper-roman); }
+.chapter__num::before { content: 'Capítulo\00a0' counter(chapter, upper-roman); }
+:lang(en) .chapter__num::before { content: 'Chapter\00a0' counter(chapter, upper-roman); }
 
 .section__title {
     margin-top: .2rem;
@@ -409,7 +422,8 @@ main { counter-reset: chapter; }
     color: var(--accent);
     font-size: 1.05rem;
     text-align: right;
-    font-variant-numeric: lining-nums;
+    white-space: nowrap;
+    font-variant-numeric: lining-nums tabular-nums; /* the years line up from one entry to the next */
 }
 .entry__title {
     color: var(--ink);
@@ -557,14 +571,14 @@ main { counter-reset: chapter; }
     border-radius: 4px;
     background: var(--raised);
     color: var(--ink);
-    box-shadow: 0 20px 50px rgba(29, 26, 22, .25);
+    /* a close shadow for the edge and a wide one for the lift */
+    box-shadow: 0 1px 3px rgba(29, 26, 22, .12), 0 20px 50px rgba(29, 26, 22, .22);
 }
 .palette::backdrop {
     background: color-mix(in srgb, var(--paper) 40%, rgba(29, 26, 22, .45));
     backdrop-filter: blur(2px);
 }
-.palette[open] { animation: pop .16s ease-out; }
-@keyframes pop { from { opacity: 0; transform: translateY(6px); } }
+/* No opening animation on purpose: it is opened from the keyboard, often, and should just be there */
 
 .palette__search {
     display: flex;
@@ -589,6 +603,7 @@ main { counter-reset: chapter; }
 .palette__list {
     max-height: min(22rem, 55vh);
     overflow-y: auto;
+    overscroll-behavior: contain; /* scrolling the list never scrolls the page behind it */
     padding: .4rem;
 }
 .palette__group {
@@ -631,9 +646,20 @@ main { counter-reset: chapter; }
     .quote blockquote::before { position: static; display: block; height: 2.2rem; }
 }
 
+/*==================== TOUCH SCREENS ====================*/
+/* Fingers need ~44px targets: small controls get a bigger hit area without moving the layout */
+@media (pointer: coarse) {
+    .switch button, .switch a { display: inline-block; padding: .7rem .35rem; margin: -.7rem -.35rem; }
+    .copy { display: inline-block; padding: .6rem .4rem; margin: -.6rem -.4rem -.6rem 0; }
+    .links a, .entry__links a { display: inline-flex; align-items: center; min-height: 44px; }
+    .links, .entry__links { row-gap: 0; }
+    .cover__next { padding-block: .7rem; margin-block: -.7rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .typed { width: auto; animation: none; }
     .masthead__mark::after { animation: none; }
-    .running, .palette[open], a { transition: none; animation: none; }
+    .running, a, button { transition: none; animation: none; }
+    button:active { transform: none; }
 }
