@@ -1,6 +1,6 @@
 # Currículo
 
-Site pessoal de Rafael Toccolini, desenvolvedor de software: [rafaeltoccolini.com](https://rafaeltoccolini.com/)
+Site pessoal de Rafael Toccolini, desenvolvedor full-stack: [rafaeltoccolini.com](https://rafaeltoccolini.com/)
 
 ## Tecnologias
 

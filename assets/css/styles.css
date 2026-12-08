@@ -438,6 +438,7 @@ main { counter-reset: chapter; }
 }
 .entry__body > p + p { margin-top: .5rem; }
 .entry__note { color: var(--faint); font-style: italic; font-size: 1.05rem; }
+.entry__org + .entry__note { margin: -.5rem 0 .5rem; } /* the employers, right under the organisation */
 .entry__links {
     display: flex;
     flex-wrap: wrap;
