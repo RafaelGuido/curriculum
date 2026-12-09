@@ -86,7 +86,7 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 /* Small caps, the book's labelling voice */
 .smallcaps,
-.cover__edition, .cover__available, .cover__next, .contents__title, .chapter__num,
+.cover__available, .cover__next, .contents__title, .chapter__num,
 .entry__margin, .chips li, .stack dt, .running, .colophon__title, .tools, .links, .aside, .entry__links {
     font-variant-caps: all-small-caps;
     letter-spacing: .06em;
@@ -230,11 +230,6 @@ kbd {
     justify-content: center;
     text-align: center;
     padding: 2.5rem 0;
-}
-
-.cover__edition {
-    color: var(--soft);
-    font-size: 1.05rem;
 }
 
 /* Dithered drawing, drawn at low resolution and scaled up crisp */
