@@ -112,7 +112,7 @@ function paletteActions() {
     const otherTheme = root.dataset.theme === 'dark' ? 'light' : 'dark'
     return sectionItems.concat([
         { group, label: en ? 'Copy e-mail' : 'Copiar e-mail', hint: EMAIL, run: copyEmail },
-        { group, label: en ? 'Download résumé (PDF)' : 'Baixar currículo (PDF)', hint: 'pdf', run: () => document.querySelector('.links [download]').click() },
+        { group, label: en ? 'Download résumé (PDF)' : 'Baixar currículo (PDF)', hint: 'pdf', run: () => document.querySelector('.aside [download]').click() },
         { group, label: 'LinkedIn', hint: 'linkedin.com/in/rafaeltoccolini', run: () => openUrl('https://www.linkedin.com/in/rafaeltoccolini/') },
         { group, label: 'GitHub', hint: 'github.com/RafaelGuido', run: () => openUrl('https://github.com/RafaelGuido') },
         { group, label: 'Lattes', hint: 'lattes.cnpq.br', run: () => openUrl('http://lattes.cnpq.br/9135730193185014') },
